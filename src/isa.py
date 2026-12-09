@@ -29,6 +29,7 @@ class CommandSpec:
 
 
 OPCODE_WIDTH = 4
+OPCODE_MASK = (1 << OPCODE_WIDTH) - 1
 
 COMMANDS = {
     "LOAD": CommandSpec(
