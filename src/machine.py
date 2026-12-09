@@ -2,7 +2,7 @@
 
 from src.decoder import fetch
 from src.errors import VmError
-from src.isa import COMMANDS, OPCODES
+from src.isa import COMMANDS
 
 MEMORY_SIZE = 1 << 22
 REGISTER_COUNT = 1 << 6
@@ -36,6 +36,7 @@ class Machine:
             COMMANDS["LOAD"].opcode: self.execute_load,
             COMMANDS["READ"].opcode: self.execute_read,
             COMMANDS["WRITE"].opcode: self.execute_write,
+            COMMANDS["LE"].opcode: self.execute_le,
         }
 
     def load_program(self, code):
@@ -58,15 +59,20 @@ class Machine:
         """WRITE: записывает регистр B в память по адресу C."""
         self.memory[instruction.c] = self.registers[instruction.b]
 
+    def execute_le(self, instruction):
+        """LE: сравнивает значение в памяти с регистром (операция <=).
+
+        Первый операнд: память по адресу из регистра B. Второй операнд:
+        регистр C. Результат (1 или 0) записывается в память по тому же
+        адресу, что и первый операнд.
+        """
+        address = self.registers[instruction.b]
+        result = self.memory[address] <= self.registers[instruction.c]
+        self.memory[address] = int(result)
+
     def execute(self, instruction):
         """Выполняет одну команду из внутреннего представления."""
-        handler = self.handlers.get(instruction.a)
-        if handler is None:
-            mnemonic = OPCODES[instruction.a].mnemonic
-            raise VmError(
-                f"команда {mnemonic} не поддерживается интерпретатором"
-            )
-        handler(instruction)
+        self.handlers[instruction.a](instruction)
         self.executed += 1
 
     def run(self):

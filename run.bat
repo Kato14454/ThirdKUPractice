@@ -2,7 +2,8 @@
 if "%1"=="test" goto test
 if "%1"=="run" goto run
 if "%1"=="copy" goto copy
-echo Usage: run.bat [test^|run^|copy]
+if "%1"=="le" goto le
+echo Usage: run.bat [test^|run^|copy^|le]
 exit /b 1
 
 :test
@@ -17,4 +18,10 @@ exit /b %errorlevel%
 python -m src.asm tests\data\copy_array.csv out.bin
 if errorlevel 1 exit /b 1
 python -m src.vm out.bin dump.xml 100 109
+exit /b %errorlevel%
+
+:le
+python -m src.asm tests\data\le_test.csv out.bin
+if errorlevel 1 exit /b 1
+python -m src.vm out.bin dump.xml 200 202
 exit /b %errorlevel%
