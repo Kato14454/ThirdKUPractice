@@ -44,3 +44,5 @@ COMMANDS = {
         "LE", 7, 2, Field("B", 4, 6), Field("C", 10, 6)
     ),
 }
+
+OPCODES = {spec.opcode: spec for spec in COMMANDS.values()}
