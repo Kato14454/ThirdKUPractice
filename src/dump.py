@@ -1,6 +1,6 @@
 """Дамп памяти УВМ в формате XML."""
 
-import xml.etree.ElementTree as ET
+from xml.etree.ElementTree import Element, ElementTree, SubElement, indent
 
 from src.errors import VmError
 from src.machine import MEMORY_SIZE
@@ -24,12 +24,12 @@ def check_range(first, last):
 def build_dump(memory, first, last):
     """Строит XML-дерево с ячейками памяти от first до last."""
     check_range(first, last)
-    root = ET.Element("memory", first=str(first), last=str(last))
+    root = Element("memory", first=str(first), last=str(last))
     for address in range(first, last + 1):
-        cell = ET.SubElement(root, "cell", address=str(address))
+        cell = SubElement(root, "cell", address=str(address))
         cell.text = str(memory[address])
-    ET.indent(root)
-    return ET.ElementTree(root)
+    indent(root)
+    return ElementTree(root)
 
 
 def write_dump(path, memory, first, last):

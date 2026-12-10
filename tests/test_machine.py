@@ -5,8 +5,8 @@ import io
 import os
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.etree.ElementTree import parse
 
 from src.assembler import assemble, assemble_file
 from src.decoder import decode_bytes, fetch
@@ -135,7 +135,7 @@ class DumpTest(unittest.TestCase):
                 status = main([program, dump, str(first), str(last)])
             if status != EXIT_OK:
                 return status, None, stdout.getvalue()
-            root = ET.parse(dump).getroot()
+            root = parse(dump).getroot()
         return status, root, stdout.getvalue()
 
     def test_cli_dump(self):
